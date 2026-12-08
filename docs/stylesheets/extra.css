@@ -52,3 +52,4 @@
 .md-typeset .md-button--primary { background: var(--md-accent-fg-color); color: #111217; }
 .md-typeset .md-button--primary:hover { background: #ffad5c; color: #111217; border-color: #ffad5c; }
 .md-typeset h1 { color: var(--md-default-fg-color); }
+.md-typeset .hero h1 { color: transparent; }
