@@ -5,8 +5,7 @@ hide:
 ---
 
 <div class="hero" markdown>
-![SOC 2 Type II target](assets/diagrams/soc2-badge.png){ .badge }
-
+<div class="hero-text" markdown>
 <p class="eyebrow">Cloud · DevSecOps · Platform engineering</p>
 
 # AKS DevSecOps Platform
@@ -17,16 +16,13 @@ hide:
 [See the pipeline](03-pipeline.md){ .md-button }
 [GitHub](https://github.com/haithem2508/aks-devsecops-platform){ .md-button }
 
-<div class="logochips" markdown>
-![Azure](assets/logos/azure.png)
-![Kubernetes](assets/logos/kubernetes.png)
-![GitLab](assets/logos/gitlab.png)
-![Argo CD](assets/logos/argo.png)
-![Trivy](assets/logos/trivy.png)
-![cosign](assets/logos/cosign.png)
-![OpenBao](assets/logos/openbao.png)
-![Grafana](assets/logos/grafana.png)
-![StackRox](assets/logos/stackrox.png)
+<div class="soc" markdown>
+![SOC 2 Type II target](assets/diagrams/soc2-badge.png){ .badge }
+<span>Built for **SOC 2 Type II** readiness<br>Security · Availability · Confidentiality</span>
+</div>
+</div>
+<div class="hero-art" markdown>
+![DevSecOps infinity loop with the tools used at each stage](assets/hero-loop.svg)
 </div>
 </div>
 

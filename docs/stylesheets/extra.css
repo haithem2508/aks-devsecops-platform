@@ -86,3 +86,17 @@
 .md-typeset figure.diagram img { width: 100%; }
 .md-typeset .logochips img { width: 88px; height: 42px; padding: 5px 8px; border-radius: 9px; }
 .md-typeset .hero .logochips img { width: 96px; height: 46px; }
+
+/* two-column hero with the animated DevSecOps loop */
+.md-typeset .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; padding: 2.6rem 2.2rem; background: radial-gradient(ellipse at 85% 40%, rgba(37,99,235,.55), transparent 60%), linear-gradient(120deg, #0b1226 0%, #0f1f45 70%, #14306b 100%); }
+.md-typeset .hero .hero-text h1 { font-size: 2.5rem; }
+.md-typeset .hero .hero-art p { margin: 0; }
+.md-typeset .hero .hero-art img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 40px rgba(2,6,23,.55)); }
+.md-typeset .hero .soc { display: flex; align-items: center; gap: .8rem; margin-top: 1.6rem; font-size: .68rem; color: #94a3b8; line-height: 1.5; }
+.md-typeset .hero .soc p { display: contents; }
+.md-typeset .hero .soc strong { color: #e2e8f0; }
+.md-typeset .hero .soc .badge { position: static; width: 58px; height: 58px; margin: 0; flex: none; }
+@media (max-width: 900px) { .md-typeset .hero { grid-template-columns: 1fr; } }
+.md-typeset .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.md-typeset .hero .hero-text h1 { font-size: 2.3rem; }
+.md-typeset .hero .md-button { padding: .45em 1em; font-size: .72rem; white-space: nowrap; }
