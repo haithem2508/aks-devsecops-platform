@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Architecture</p>
 
 # 2. Platform architecture

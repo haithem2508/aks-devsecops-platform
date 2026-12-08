@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Runtime security</p>
 
 # 8. Runtime security

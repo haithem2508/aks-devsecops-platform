@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Observability & reporting</p>
 
 # 7. Observability & reporting

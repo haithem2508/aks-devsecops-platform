@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Secrets & identity</p>
 
 # 6. Secrets & machine identity

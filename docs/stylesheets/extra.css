@@ -100,3 +100,16 @@
 .md-typeset .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .md-typeset .hero .hero-text h1 { font-size: 2.3rem; }
 .md-typeset .hero .md-button { padding: .45em 1em; font-size: .72rem; white-space: nowrap; }
+
+/* layout fixes */
+.md-grid { max-width: 1560px; }
+.md-footer, .md-footer-meta { background: #0f172a; }
+.md-typeset img.tlogo { width: 4.4em; height: 1.7em; object-fit: contain; padding: 2px 4px; }
+.md-typeset .soc2note { display: flex; align-items: center; gap: 1.2rem; margin: .4rem 0 1.4rem; }
+.md-typeset .soc2note p { margin: 0; }
+.md-typeset .soc2note img { width: 96px; height: auto; flex: none; margin: 0; }
+.md-typeset figure.diagram img[alt="Related diagram"] { max-width: 920px; margin: 0 auto; }
+.md-grid { max-width: 1480px; }
+.md-content__inner { margin-right: 1.4rem; }
+.md-typeset .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+@media (max-width: 700px) { .md-typeset .two { grid-template-columns: 1fr; } }

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Results & lessons</p>
 
 # 10. Results & lessons learned

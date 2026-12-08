@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Quality gates</p>
 
 # 4. Quality gates & exemptions

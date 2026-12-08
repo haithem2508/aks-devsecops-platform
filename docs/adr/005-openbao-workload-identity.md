@@ -12,6 +12,10 @@
 
 **Status:** Accepted
 
+<figure class="diagram" markdown>
+![Related diagram](../assets/diagrams/d7-simple-secrets.svg)
+</figure>
+
 ## Context
 Passwords copied into Kubernetes Secrets and manual unseal were leak and availability risks.
 
@@ -19,4 +23,13 @@ Passwords copied into Kubernetes Secrets and manual unseal were leak and availab
 Use Azure workload identity for cloud access, OpenBao with Kubernetes auth for credentials (24 h rotation) and 72 h PKI certificates, and Key Vault for auto-unseal. Applications restart cleanly on rotation.
 
 ## Consequences
-+ nothing long-lived to leak; + automated rotation; - consumers must handle rotation; - secret manager availability becomes a dependency (HA on roadmap).
+
+**Benefits**
+
+- Nothing long-lived to leak
+- Automated rotation
+
+**Trade-offs**
+
+- Consumers must handle rotation
+- Secret manager availability becomes a dependency (HA on roadmap)

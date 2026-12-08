@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Supply chain & GitOps</p>
 
 # 5. Supply chain & GitOps

@@ -16,24 +16,37 @@
 Built with **OWASP Threat Dragon**; two diagrams (general architecture; secrets, data and observability). **85 threats** identified, each tagged with
 the SOC 2 criterion it affects and an owning team (application, pipeline, Kubernetes, cloud, process).
 
-| STRIDE category | Threats | | Severity | Threats |
-|---|---|---|---|---|
-| Information disclosure | 22 | | Critical | 6 |
-| Tampering | 21 | | High | 45 |
-| Spoofing | 12 | | Medium | 27 |
-| Elevation of privilege | 12 | | Low | 7 |
-| Repudiation | 9 | | | |
-| Denial of service | 9 | | | |
+<div class="two" markdown>
+
+| STRIDE category | Threats |
+|---|---|
+| Information disclosure | 22 |
+| Tampering | 21 |
+| Spoofing | 12 |
+| Elevation of privilege | 12 |
+| Repudiation | 9 |
+| Denial of service | 9 |
+
+| Severity | Threats |
+|---|---|
+| Critical | 6 |
+| High | 45 |
+| Medium | 27 |
+| Low | 7 |
+
+</div>
 
 The pipeline and platform work addresses most pipeline-owned threats: unreviewed changes, unscanned or tampered images, leaked
 secrets and unauthenticated internal traffic. The model is a living input: VEX statements cite it, and it drives the roadmap.
 
 ## SOC 2 control mapping
 
-![SOC 2 Type II audit target](assets/diagrams/soc2-badge.png){ width="110" align=right }
+<div class="soc2note" markdown>
+![SOC 2 Type II audit target](assets/diagrams/soc2-badge.png)
 
 SOC 2 Type II is the **target framework** for customers' assurance requirements; this documentation maps controls to the Trust
 Services Criteria and does not claim an issued report.
+</div>
 
 | Criterion | Implemented by |
 |---|---|

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 <p class="eyebrow">Pipeline design</p>
 
 # 3. CI/CD pipeline design
@@ -33,15 +38,12 @@ This yields two pipelines with different jobs:
 
 Nothing unreviewed is ever built into a release, and no branch other than `main` can deploy.
 
-## Control points ("five layers")
+## Control points: five layers
 
-```mermaid
-flowchart LR
-  A[1 · Editor<br/>Semgrep, SonarLint] --> B[2 · Commit<br/>gitleaks, Semgrep, Bandit,<br/>pip-audit, Trivy config]
-  B --> C[3 · Push<br/>same hooks +<br/>re-scan of unpushed history]
-  C --> D[4 · Merge request<br/>gate, tests, enforced]
-  D --> E[5 · Release<br/>image scan, DAST,<br/>sign, verify, rollout health]
-```
+<figure class="diagram" markdown>
+![Security controls from the editor to production](assets/diagrams/security-layers.svg)
+<figcaption>Five layers of control, from the editor to production.</figcaption>
+</figure>
 
 Layers 1–3 are fast feedback and can be bypassed; layers 4–5 are the enforced controls. The push stage deliberately re-scans
 history, so a commit made with `--no-verify` is still caught before it leaves the machine.

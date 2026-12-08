@@ -38,7 +38,7 @@
 <path d="M330 86 L106 86 L106 129" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
 <path d="M330 86 L298 86 L298 129" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
 <path d="M193 172 L211 172" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
-<text x="202" y="164" font-size="10" font-weight="700" fill="#0f766e" text-anchor="start">mTLS</text>
+<text x="194" y="147" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">mTLS</text>
 <path d="M385 172 L403 172" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M555 172 L573 172" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M106 266 L106 215" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
