@@ -92,6 +92,9 @@ flowchart TB
 
 Four deliberately injected flaws (SQL injection, hard-coded token, vulnerable dependency, root container) were each stopped by **at least two independent layers**. Dynamic testing found a real production-engine defect that review and unit tests had missed. Several releases ran the full chain end to end. [Read the evidence :octicons-arrow-right-24:](10-results-lessons.md)
 
-<div class="chips" markdown>
-<span>Azure AKS</span><span>Kubernetes</span><span>Helm</span><span>ArgoCD</span><span>GitLab CI</span><span>cosign</span><span>Trivy</span><span>Semgrep</span><span>OWASP ZAP</span><span>OpenBao</span><span>StackRox</span><span>Loki</span><span>Grafana</span><span>DefectDojo</span><span>CloudNativePG</span>
+## Toolchain
+
+<div class="toolchain" markdown>
+![The toolchain, grouped by role](assets/toolchain.png)
 </div>
+<p class="toolnote">Logos are trademarks of their respective projects and are used here for identification only.</p>

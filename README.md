@@ -78,6 +78,12 @@ multiple releases ran end to end through the full chain.
 | – | [Architecture decision records](docs/adr/) | Why each major choice was made |
 | – | [Diagram index](diagrams/README.md) | All diagrams, as Mermaid |
 
+## Toolchain
+
+![The toolchain, grouped by role](docs/assets/toolchain.png)
+
+<sub>Logos are trademarks of their respective projects and are used for identification only.</sub>
+
 ## Technology
 
 **Cloud & platform:** Azure (AKS, Key Vault, Blob Storage, Managed Identities, Monitor, Logic Apps) · Kubernetes · Helm · ArgoCD · CloudNativePG · cert-manager

@@ -7,12 +7,12 @@ configuration scattered across tools.
 
 | Scanner | Blocks | Reported only | Rationale |
 |---|---|---|---|
-| gitleaks | any finding | – | A leaked credential is an incident whatever its severity; it must be revoked |
-| Semgrep | `ERROR` | `WARNING`, `INFO` | ERROR rules are exploitable patterns (injection, root container); audit hints shouldn't stop delivery |
-| Bandit | `HIGH` | `MEDIUM`, `LOW` | HIGH = dangerous API with high confidence; lower levels are noisy and Semgrep covers the same SQL-injection class at ERROR |
-| Trivy (deps, image) | `CRITICAL`/`HIGH` **with a fixed version** | unfixed, `MEDIUM` and below | CVSS ≥ 7.0 *and* an action exists; unfixable CVEs are documented in VEX instead of freezing every release |
-| Trivy config | `CRITICAL`/`HIGH` | `MEDIUM` and below | Root user / writable filesystem are directly exploitable after a breakout |
-| OWASP ZAP | `High` alerts | `Medium`, `Low` | High = exploitable in the running app; the rest are hardening items |
+| ![](assets/logos/gitleaks.png){ .tlogo } gitleaks | any finding | – | A leaked credential is an incident whatever its severity; it must be revoked |
+| ![](assets/logos/semgrep.png){ .tlogo } Semgrep | `ERROR` | `WARNING`, `INFO` | ERROR rules are exploitable patterns (injection, root container); audit hints shouldn't stop delivery |
+| ![](assets/logos/bandit.png){ .tlogo } Bandit | `HIGH` | `MEDIUM`, `LOW` | HIGH = dangerous API with high confidence; lower levels are noisy and Semgrep covers the same SQL-injection class at ERROR |
+| ![](assets/logos/trivy.png){ .tlogo } Trivy (deps, image) | `CRITICAL`/`HIGH` **with a fixed version** | unfixed, `MEDIUM` and below | CVSS ≥ 7.0 *and* an action exists; unfixable CVEs are documented in VEX instead of freezing every release |
+| ![](assets/logos/trivy.png){ .tlogo } Trivy config | `CRITICAL`/`HIGH` | `MEDIUM` and below | Root user / writable filesystem are directly exploitable after a breakout |
+| ![](assets/logos/zap.png){ .tlogo } OWASP ZAP | `High` alerts | `Medium`, `Low` | High = exploitable in the running app; the rest are hardening items |
 
 Blocking only on *fixable* HIGH/CRITICAL vulnerabilities is deliberate: a gate that blocks on every CVE trains teams to bypass it.
 
@@ -34,9 +34,9 @@ in Git history (who, when, why).
 
 | Scanner | Mechanism | Rule |
 |---|---|---|
-| gitleaks | fingerprint in an ignore file | comment with the reason; a real secret is revoked, never ignored |
-| Semgrep | inline `nosemgrep: <rule-id>` | reason required on the same line |
-| Bandit | inline `nosec <test-id>` | reason required |
+| ![](assets/logos/gitleaks.png){ .tlogo } gitleaks | fingerprint in an ignore file | comment with the reason; a real secret is revoked, never ignored |
+| ![](assets/logos/semgrep.png){ .tlogo } Semgrep | inline `nosemgrep: <rule-id>` | reason required on the same line |
+| ![](assets/logos/bandit.png){ .tlogo } Bandit | inline `nosec <test-id>` | reason required |
 | Trivy deps/config | ignore file | `statement` and `expired_at` (≤ 90 days) required; after expiry it blocks again |
 | Trivy image | OpenVEX statement (`not_affected` + justification) | justification traced to the threat model |
 | ZAP | rules file | rule id, `IGNORE`, reason |

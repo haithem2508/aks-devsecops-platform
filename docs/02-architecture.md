@@ -5,76 +5,41 @@ change; the cluster pulls its desired state from Git.
 
 ```mermaid
 flowchart TB
-  subgraph SRC[Source & CI · GitLab]
-    APP[Application repo<br/>code + Helm chart + pipeline]
-    GITOPS[GitOps repo<br/>deployed state]
-  end
-  subgraph AZ[Azure]
-    subgraph AKS[AKS cluster · OIDC issuer + workload identity]
-      subgraph CI[ci namespace]
-        RUN[GitLab Runner<br/>job pods]
-        TRIVY[Trivy server<br/>vuln DB cache]
-      end
-      subgraph DEL[delivery]
-        ARGO[ArgoCD]
-      end
-      subgraph WL[application namespace]
-        API[Inventory API<br/>+ secret-agent sidecar]
-        PG[(PostgreSQL<br/>3-instance, CloudNativePG)]
-      end
-      subgraph SEC[security & secrets]
-        BAO[OpenBao]
-        CM[cert-manager<br/>root + intermediate CA]
-        ROX[StackRox<br/>Central · Sensor · Admission]
-        DD[DefectDojo]
-      end
-      subgraph OBS[observability]
-        ALLOY[Alloy DaemonSet]
-        LOKI[Loki]
-        GRAF[Grafana]
-        SIEM[GitLab SIEM collector]
-      end
-    end
-    KV[(Key Vault<br/>unseal key)]
-    BLOB[(Blob Storage<br/>log chunks)]
-    COST[Cost guard<br/>Logic App]
-  end
-  APP --> RUN
-  RUN -->|release commit| GITOPS
-  ARGO -->|pull| GITOPS
-  ARGO -->|apply| API
-  API --- PG
-  BAO -->|rotating DB credential| API
-  BAO -. unwrap via managed identity .-> KV
-  CM -->|TLS cert| BAO
-  LOKI --> BLOB
-  ALLOY --> LOKI --> GRAF
-  SIEM --> LOKI
-  RUN --> DD
-  ROX -. admission webhook .-> API
+  SRC["GitLab<br/>app repo · GitOps repo"] --> CI["CI runners + Trivy server<br/>in-cluster job pods"]
+  CI -->|release commit| SRC
+  SRC -->|pulled by| ARGO[ArgoCD]
+  ARGO -->|apply| APP["Inventory API<br/>+ secret-agent sidecar"]
+  APP --- PG[("PostgreSQL<br/>3 instances")]
+  BAO["OpenBao<br/>secrets · PKI"] -->|rotating credentials| APP
+  KV[("Key Vault")] -. unseal .-> BAO
+  CM["cert-manager<br/>root + intermediate CA"] -->|TLS certificate| BAO
+  ROX{{"StackRox<br/>admission control"}} -. verifies signature .-> APP
+  CI --> DD[("DefectDojo")]
+  APP --> LOG["Alloy → Loki → Grafana"]
+  LOG --> BLOB[("Blob Storage")]
 ```
 
 ## Components and why they exist
 
 | Component | Role | Rationale |
 |---|---|---|
-| **GitLab Runner** (in-cluster, one pod per job) | Executes CI | Jobs need in-cluster services (Trivy server, DefectDojo, ArgoCD) without exposing them publicly |
-| **Trivy server** | Central vulnerability DB | Scans don't download the DB on every run; faster and consistent |
-| **ArgoCD** | GitOps controller (auto-sync, prune, self-heal) | The cluster pulls its state; CI never writes to it |
-| **CloudNativePG** | PostgreSQL operator, 3 instances | Availability of tenant data |
-| **OpenBao** | Secret manager: dynamic/rotated DB credentials, PKI, auto-unseal via Key Vault | No secret in Git, CI or a plain Kubernetes Secret |
-| **cert-manager** | Root + intermediate CA; certificates for platform TLS | The secret manager itself is reached over TLS; the root is never used to sign leaves |
-| **DefectDojo** | Findings database with history | Every scanner, one place, with trends |
-| **Alloy / Loki / Grafana** | Log collection over mTLS, storage in Azure Blob, dashboards | Visibility and security monitoring |
-| **GitLab SIEM collector** | Converts GitLab activity into security events in Loki | GitLab's free tier has no audit-event API |
-| **StackRox** | Kubernetes security platform with admission webhook | Enforces "only signed images" at the cluster door |
-| **Cost guard** | Logic App watching daily Azure spend | Budget control with least-privilege roles |
+| ![](assets/logos/gitlab.png){ .tlogo } **GitLab Runner** (in-cluster, one pod per job) | Executes CI | Jobs need in-cluster services (Trivy server, DefectDojo, ArgoCD) without exposing them publicly |
+| ![](assets/logos/trivy.png){ .tlogo } **Trivy server** | Central vulnerability DB | Scans don't download the DB on every run; faster and consistent |
+| ![](assets/logos/argo.png){ .tlogo } **ArgoCD** | GitOps controller (auto-sync, prune, self-heal) | The cluster pulls its state; CI never writes to it |
+| ![](assets/logos/cloudnativepg.png){ .tlogo } **CloudNativePG** | PostgreSQL operator, 3 instances | Availability of tenant data |
+| ![](assets/logos/openbao.png){ .tlogo } **OpenBao** | Secret manager: dynamic/rotated DB credentials, PKI, auto-unseal via Key Vault | No secret in Git, CI or a plain Kubernetes Secret |
+| ![](assets/logos/certmanager.png){ .tlogo } **cert-manager** | Root + intermediate CA; certificates for platform TLS | The secret manager itself is reached over TLS; the root is never used to sign leaves |
+| ![](assets/logos/defectdojo.png){ .tlogo } **DefectDojo** | Findings database with history | Every scanner, one place, with trends |
+| ![](assets/logos/grafana.png){ .tlogo } **Alloy / Loki / Grafana** | Log collection over mTLS, storage in Azure Blob, dashboards | Visibility and security monitoring |
+| ![](assets/logos/gitlab.png){ .tlogo } **GitLab SIEM collector** | Converts GitLab activity into security events in Loki | GitLab's free tier has no audit-event API |
+| ![](assets/logos/stackrox.png){ .tlogo } **StackRox** | Kubernetes security platform with admission webhook | Enforces "only signed images" at the cluster door |
+| ![](assets/logos/azure.png){ .tlogo } **Cost guard** | Logic App watching daily Azure spend | Budget control with least-privilege roles |
 
 ## Azure foundation
 
 | Resource | Design intent |
 |---|---|
-| AKS with OIDC issuer + workload identity | A pod proves its identity to Azure with its own service-account token. **No Azure key or secret is stored anywhere.** |
+| ![](assets/logos/azure.png){ .tlogo } AKS with OIDC issuer + workload identity | A pod proves its identity to Azure with its own service-account token. **No Azure key or secret is stored anywhere.** |
 | Two node pools | A regular pool for platform and application; a separate pool for the heavy security tooling so it cannot starve the application |
 | User-assigned managed identities | One per workload that needs Azure (secret-manager unseal, log storage), each federated to exactly one service account |
 | Key Vault (RBAC, soft-delete, purge protection) | The secret manager's master key never leaves Azure and cannot be destroyed by mistake |

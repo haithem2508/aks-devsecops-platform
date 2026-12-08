@@ -42,14 +42,14 @@ flowchart LR
 
 | Job | Purpose |
 |---|---|
-| gitleaks | Working tree plus only the commits the branch adds |
-| Semgrep | Four pinned rule packs (python, security-audit, secrets, dockerfile) |
-| Bandit | Python-specific checks on application code |
-| Trivy config | Dockerfile and the *rendered* Helm chart; a chart that does not render blocks |
-| Trivy dependencies | Known CVEs in pinned requirements |
+| ![](assets/logos/gitleaks.png){ .tlogo } gitleaks | Working tree plus only the commits the branch adds |
+| ![](assets/logos/semgrep.png){ .tlogo } Semgrep | Four pinned rule packs (python, security-audit, secrets, dockerfile) |
+| ![](assets/logos/bandit.png){ .tlogo } Bandit | Python-specific checks on application code |
+| ![](assets/logos/trivy.png){ .tlogo } Trivy config | Dockerfile and the *rendered* Helm chart; a chart that does not render blocks |
+| ![](assets/logos/trivy.png){ .tlogo } Trivy dependencies | Known CVEs in pinned requirements |
 | Unit tests | pytest against a **PostgreSQL service**, i.e. the production engine; coverage measured and checked; JUnit and Cobertura output |
 | security-gate | Applies thresholds to every report ([04](04-quality-gates.md)) |
-| defectdojo | Imports findings; one engagement per branch |
+| ![](assets/logos/defectdojo.png){ .tlogo } defectdojo | Imports findings; one engagement per branch |
 | open-merge-request | Opens the MR to `main` or refreshes its description with the gate result |
 
 ## Release pipeline
