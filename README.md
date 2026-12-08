@@ -4,6 +4,8 @@
 
 ![Azure](https://img.shields.io/badge/cloud-Azure%20AKS-0078D4) ![GitOps](https://img.shields.io/badge/delivery-GitOps%20(ArgoCD)-EF7B4D) ![Supply chain](https://img.shields.io/badge/supply%20chain-cosign%20signed%20digests-2ea44f) ![Secrets](https://img.shields.io/badge/secrets-OpenBao%20%2B%20workload%20identity-black) ![Target](https://img.shields.io/badge/compliance%20target-SOC%202%20Type%20II-blueviolet)
 
+**📖 Read the documentation site: https://haithem2508.github.io/aks-devsecops-platform/**
+
 > This repository is the **public documentation** of the platform: architecture, design decisions, controls and results.
 > Infrastructure code, environment configuration, credentials and internal identifiers are deliberately **not** published
 > (see [Publication policy](docs/12-publication-policy.md)).

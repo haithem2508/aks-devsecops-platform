@@ -1,0 +1,87 @@
+site_name: AKS DevSecOps Platform
+site_description: Secure software delivery on Azure Kubernetes Service. Shift-left security, quality gates, signed GitOps releases, identity-based secrets and SIEM observability.
+site_url: https://haithem2508.github.io/aks-devsecops-platform/
+repo_url: https://github.com/haithem2508/aks-devsecops-platform
+repo_name: haithem2508/aks-devsecops-platform
+edit_uri: ""
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Overview:
+      - Project overview: 01-overview.md
+      - Results & lessons: 10-results-lessons.md
+  - Architecture:
+      - Platform architecture: 02-architecture.md
+      - Secrets & identity: 06-secrets-and-identity.md
+      - Observability & reporting: 07-observability-reporting.md
+  - Delivery:
+      - CI/CD pipeline: 03-pipeline.md
+      - Quality gates: 04-quality-gates.md
+      - Supply chain & GitOps: 05-supply-chain-gitops.md
+  - Security:
+      - Runtime security: 08-runtime-security.md
+      - Threat model & compliance: 09-threat-model-compliance.md
+  - Decisions:
+      - ADR index: adr/README.md
+      - "001 GitOps pull deployment": adr/001-gitops-pull-deployment.md
+      - "002 Digest promotion & signing": adr/002-digest-promotion-and-signing.md
+      - "003 DefectDojo over SonarQube": adr/003-defectdojo-over-sonarqube.md
+      - "004 Fail-closed gate": adr/004-fail-closed-single-gate.md
+      - "005 Identity-based secrets": adr/005-openbao-workload-identity.md
+  - More:
+      - Roadmap: 11-roadmap.md
+      - Publication policy: 12-publication-policy.md
+
+extra:
+  generator: false
