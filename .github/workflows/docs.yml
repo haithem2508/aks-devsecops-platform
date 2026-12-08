@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Cache-bust the stylesheet
+        run: sed -i "s#extra.css?v=1#extra.css?v=${GITHUB_SHA::8}#" mkdocs.yml
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:

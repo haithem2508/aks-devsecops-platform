@@ -39,7 +39,7 @@ theme:
     - content.code.copy
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/extra.css?v=1
 
 markdown_extensions:
   - admonition
