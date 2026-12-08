@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 720" width="780" height="720" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<title>Platform architecture</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+<rect width="780" height="720" fill="#ffffff"/>
+<rect x="20" y="20" width="740" height="92" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="20" y="20" width="4" height="92" fill="#1d4ed8"/>
+<text x="36" y="56" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">CI and supply chain</text>
+<rect x="190" y="28" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="28" width="182" height="3" fill="#1d4ed8"/>
+<text x="200" y="48" font-size="12.5" font-weight="700" fill="#0f172a">GitLab Runner</text>
+<text x="200" y="77" font-size="11" fill="#334155">executes CI jobs in pods</text>
+<rect x="380" y="28" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="380" y="28" width="182" height="3" fill="#1d4ed8"/>
+<text x="390" y="48" font-size="12.5" font-weight="700" fill="#0f172a">Trivy server</text>
+<text x="390" y="77" font-size="11" fill="#334155">shared vulnerability DB</text>
+<rect x="20" y="120" width="740" height="92" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="20" y="120" width="4" height="92" fill="#4338ca"/>
+<text x="36" y="156" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Delivery</text>
+<rect x="190" y="128" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="128" width="182" height="3" fill="#4338ca"/>
+<text x="200" y="148" font-size="12.5" font-weight="700" fill="#0f172a">ArgoCD</text>
+<text x="200" y="177" font-size="11" fill="#334155">GitOps: auto-sync, prune,</text>
+<text x="200" y="192" font-size="11" fill="#334155">self-heal</text>
+<rect x="20" y="220" width="740" height="92" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="20" y="220" width="4" height="92" fill="#4338ca"/>
+<text x="36" y="256" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Application</text>
+<rect x="190" y="228" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="228" width="182" height="3" fill="#4338ca"/>
+<text x="200" y="248" font-size="12.5" font-weight="700" fill="#0f172a">Inventory API</text>
+<text x="200" y="277" font-size="11" fill="#334155">FastAPI + OpenBao agent</text>
+<text x="200" y="292" font-size="11" fill="#334155">sidecar</text>
+<rect x="380" y="228" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="380" y="228" width="182" height="3" fill="#4338ca"/>
+<text x="390" y="248" font-size="12.5" font-weight="700" fill="#0f172a">PostgreSQL</text>
+<text x="390" y="277" font-size="11" fill="#334155">CloudNativePG, 3 instances</text>
+<rect x="570" y="228" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="570" y="228" width="182" height="3" fill="#4338ca"/>
+<text x="580" y="248" font-size="12.5" font-weight="700" fill="#0f172a">CNPG operator</text>
+<text x="580" y="277" font-size="11" fill="#334155">manages the database</text>
+<rect x="20" y="320" width="740" height="92" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="20" y="320" width="4" height="92" fill="#0f766e"/>
+<text x="36" y="356" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Secrets and PKI</text>
+<rect x="190" y="328" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="328" width="182" height="3" fill="#0f766e"/>
+<text x="200" y="348" font-size="12.5" font-weight="700" fill="#0f172a">OpenBao</text>
+<text x="200" y="377" font-size="11" fill="#334155">secrets, DB rotation, PKI;</text>
+<text x="200" y="392" font-size="11" fill="#334155">Key Vault auto-unseal</text>
+<rect x="380" y="328" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="380" y="328" width="182" height="3" fill="#0f766e"/>
+<text x="390" y="348" font-size="12.5" font-weight="700" fill="#0f172a">cert-manager</text>
+<text x="390" y="377" font-size="11" fill="#334155">root + intermediate CA,</text>
+<text x="390" y="392" font-size="11" fill="#334155">OpenBao TLS certificate</text>
+<rect x="20" y="420" width="740" height="92" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="20" y="420" width="4" height="92" fill="#b91c1c"/>
+<text x="36" y="456" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Security</text>
+<rect x="190" y="428" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="428" width="182" height="3" fill="#b91c1c"/>
+<text x="200" y="448" font-size="12.5" font-weight="700" fill="#0f172a">StackRox</text>
+<text x="200" y="477" font-size="11" fill="#334155">policies, admission,</text>
+<text x="200" y="492" font-size="11" fill="#334155">runtime collectors</text>
+<rect x="380" y="428" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="380" y="428" width="182" height="3" fill="#b91c1c"/>
+<text x="390" y="448" font-size="12.5" font-weight="700" fill="#0f172a">DefectDojo</text>
+<text x="390" y="477" font-size="11" fill="#334155">findings from every scan,</text>
+<text x="390" y="492" font-size="11" fill="#334155">history and trends</text>
+<rect x="20" y="520" width="740" height="92" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="20" y="520" width="4" height="92" fill="#334155"/>
+<text x="36" y="556" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Observability</text>
+<rect x="190" y="528" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="528" width="182" height="3" fill="#334155"/>
+<text x="200" y="548" font-size="12.5" font-weight="700" fill="#0f172a">Alloy, Loki, Grafana</text>
+<text x="200" y="577" font-size="11" fill="#334155">logs, dashboards</text>
+<rect x="380" y="528" width="182" height="76" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="380" y="528" width="182" height="3" fill="#334155"/>
+<text x="390" y="548" font-size="12.5" font-weight="700" fill="#0f172a">GitLab SIEM</text>
+<text x="390" y="577" font-size="11" fill="#334155">GitLab events to Loki</text>
+<text x="20" y="634" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="start">Outside the cluster</text>
+<rect x="190" y="644" width="182" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="190" y="644" width="182" height="3" fill="#334155"/>
+<text x="200" y="664" font-size="12.5" font-weight="700" fill="#0f172a">GitLab.com</text>
+<text x="200" y="679" font-size="11" fill="#334155">code, CI, registry,</text>
+<text x="200" y="694" font-size="11" fill="#334155">GitOps repository</text>
+<rect x="380" y="644" width="182" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="380" y="644" width="182" height="3" fill="#334155"/>
+<text x="390" y="664" font-size="12.5" font-weight="700" fill="#0f172a">Azure</text>
+<text x="390" y="679" font-size="11" fill="#334155">Key Vault, Entra ID,</text>
+<text x="390" y="694" font-size="11" fill="#334155">cost guard alerts</text>
+<rect x="570" y="644" width="182" height="62" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="570" y="644" width="182" height="3" fill="#334155"/>
+<text x="580" y="664" font-size="12.5" font-weight="700" fill="#0f172a">Discord</text>
+<text x="580" y="679" font-size="11" fill="#334155">pipeline notifications</text>
+</svg>

@@ -1,4 +1,14 @@
+<p class="eyebrow">Decision record</p>
+
 # ADR-001: Deploy by GitOps pull
+
+<div class="logochips" markdown>
+![argo](../assets/logos/argo.png)
+![gitlab](../assets/logos/gitlab.png)
+![kubernetes](../assets/logos/kubernetes.png)
+![helm](../assets/logos/helm.png)
+</div>
+
 
 **Status:** Accepted
 

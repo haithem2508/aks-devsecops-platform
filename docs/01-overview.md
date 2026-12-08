@@ -1,4 +1,21 @@
+<p class="eyebrow">Overview</p>
+
 # 1. Overview
+
+<div class="logochips" markdown>
+![azure](assets/logos/azure.png)
+![kubernetes](assets/logos/kubernetes.png)
+![gitlab](assets/logos/gitlab.png)
+![argo](assets/logos/argo.png)
+![fastapi](assets/logos/fastapi.png)
+![postgresql](assets/logos/postgresql.png)
+![defectdojo](assets/logos/defectdojo.png)
+</div>
+
+<figure class="diagram" markdown>
+![The delivery pipeline before and after the DevSecOps redesign. Thick borders mark blocking gates.](assets/diagrams/pipeline-before-after.svg)
+<figcaption>The delivery pipeline before and after the DevSecOps redesign. Thick borders mark blocking gates.</figcaption>
+</figure>
 
 ## Context
 

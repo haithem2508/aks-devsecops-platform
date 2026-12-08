@@ -1,4 +1,16 @@
+<p class="eyebrow">Roadmap</p>
+
 # 11. Roadmap
+
+<div class="logochips" markdown>
+![azure](assets/logos/azure.png)
+![kubernetes](assets/logos/kubernetes.png)
+![openbao](assets/logos/openbao.png)
+![stackrox](assets/logos/stackrox.png)
+![cosign](assets/logos/cosign.png)
+![argo](assets/logos/argo.png)
+</div>
+
 
 Expressed as capability goals.
 

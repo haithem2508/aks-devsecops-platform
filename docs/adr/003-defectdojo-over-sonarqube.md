@@ -1,4 +1,14 @@
+<p class="eyebrow">Decision record</p>
+
 # ADR-003: DefectDojo + Grafana instead of SonarQube
+
+<div class="logochips" markdown>
+![defectdojo](../assets/logos/defectdojo.png)
+![grafana](../assets/logos/grafana.png)
+![loki](../assets/logos/loki.png)
+![semgrep](../assets/logos/semgrep.png)
+</div>
+
 
 **Status:** Accepted
 

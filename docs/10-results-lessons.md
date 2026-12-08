@@ -1,4 +1,21 @@
+<p class="eyebrow">Results & lessons</p>
+
 # 10. Results & lessons learned
+
+<div class="logochips" markdown>
+![gitlab](assets/logos/gitlab.png)
+![trivy](assets/logos/trivy.png)
+![zap](assets/logos/zap.png)
+![defectdojo](assets/logos/defectdojo.png)
+![discord](assets/logos/discord.png)
+![argo](assets/logos/argo.png)
+![cosign](assets/logos/cosign.png)
+</div>
+
+<figure class="diagram" markdown>
+![The platform at a glance.](assets/diagrams/d1-overview.svg)
+<figcaption>The platform at a glance.</figcaption>
+</figure>
 
 ## Validation with deliberately vulnerable code
 

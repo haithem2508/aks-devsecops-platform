@@ -1,4 +1,15 @@
+<p class="eyebrow">Threat model & compliance</p>
+
 # 9. Threat model & compliance
+
+<div class="logochips" markdown>
+![azure](assets/logos/azure.png)
+![kubernetes](assets/logos/kubernetes.png)
+![fastapi](assets/logos/fastapi.png)
+![postgresql](assets/logos/postgresql.png)
+![gitlab](assets/logos/gitlab.png)
+</div>
+
 
 ## Threat model (STRIDE)
 
@@ -18,6 +29,8 @@ The pipeline and platform work addresses most pipeline-owned threats: unreviewed
 secrets and unauthenticated internal traffic. The model is a living input: VEX statements cite it, and it drives the roadmap.
 
 ## SOC 2 control mapping
+
+![SOC 2 Type II audit target](assets/diagrams/soc2-badge.png){ width="110" align=right }
 
 SOC 2 Type II is the **target framework** for customers' assurance requirements; this documentation maps controls to the Trust
 Services Criteria and does not claim an issued report.

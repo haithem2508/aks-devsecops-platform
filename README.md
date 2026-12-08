@@ -22,6 +22,12 @@ scanned, dynamically tested, signed and verified**, and where nothing, not even 
 
 ## Architecture at a glance
 
+![Architecture at a glance](docs/assets/diagrams/d1-overview.svg)
+
+![Security controls from the editor to production](docs/assets/diagrams/security-layers.svg)
+
+<details><summary>Interactive diagram (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
   Dev([Developer]) -->|commit / push| Hooks[Local hooks<br/>gitleaks · Semgrep · Bandit<br/>pip-audit · Trivy config]
@@ -39,6 +45,8 @@ flowchart LR
   BAO[(OpenBao)] -. rotating DB creds, mTLS certs .-> AKS
   KV[(Azure Key Vault)] -. auto-unseal .-> BAO
 ```
+
+</details>
 
 ## Headline results
 

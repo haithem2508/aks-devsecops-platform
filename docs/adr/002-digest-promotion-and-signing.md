@@ -1,4 +1,14 @@
+<p class="eyebrow">Decision record</p>
+
 # ADR-002: Build once, promote by digest, sign and verify
+
+<div class="logochips" markdown>
+![kaniko](../assets/logos/kaniko.png)
+![trivy](../assets/logos/trivy.png)
+![cosign](../assets/logos/cosign.png)
+![argo](../assets/logos/argo.png)
+</div>
+
 
 **Status:** Accepted
 

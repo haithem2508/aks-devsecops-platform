@@ -1,4 +1,19 @@
+<p class="eyebrow">Secrets & identity</p>
+
 # 6. Secrets & machine identity
+
+<div class="logochips" markdown>
+![openbao](assets/logos/openbao.png)
+![azure](assets/logos/azure.png)
+![certmanager](assets/logos/certmanager.png)
+![kubernetes](assets/logos/kubernetes.png)
+![postgresql](assets/logos/postgresql.png)
+</div>
+
+<figure class="diagram" markdown>
+![How the application gets its database password, in four steps.](assets/diagrams/d7-simple-secrets.svg)
+<figcaption>How the application gets its database password, in four steps.</figcaption>
+</figure>
 
 **Goal: nothing that can leak is stored where it can leak.** No long-lived cloud credential, no database password in Git, CI or a
 Kubernetes Secret.
@@ -28,6 +43,11 @@ sequenceDiagram
 - **Role binding:** the application's role is bound to *one* service account in *one* namespace; another pod, even in the same cluster, cannot log in as the application.
 - **Least privilege policy:** the role can read its own credential and nothing else.
 - **Rotation without broken connections:** the application reads credentials at startup, so a watcher restarts it cleanly on rotation, rather than letting connections fail with an authentication error.
+
+<figure class="diagram" markdown>
+![Secrets, identity and sidecar injection: unseal through Azure, login and rotation.](assets/diagrams/d5-secrets.svg)
+<figcaption>Secrets, identity and sidecar injection: unseal through Azure, login and rotation.</figcaption>
+</figure>
 
 ## Secret manager hardening
 

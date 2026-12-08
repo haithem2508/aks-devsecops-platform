@@ -5,7 +5,9 @@ hide:
 ---
 
 <div class="hero" markdown>
-<span class="eyebrow">Cloud · DevSecOps · Platform Engineering</span>
+![SOC 2 Type II target](assets/diagrams/soc2-badge.png){ .badge }
+
+<p class="eyebrow">Cloud · DevSecOps · Platform engineering</p>
 
 # AKS DevSecOps Platform
 
@@ -14,6 +16,18 @@ hide:
 [Explore the architecture](02-architecture.md){ .md-button .md-button--primary }
 [See the pipeline](03-pipeline.md){ .md-button }
 [GitHub](https://github.com/haithem2508/aks-devsecops-platform){ .md-button }
+
+<div class="logochips" markdown>
+![Azure](assets/logos/azure.png)
+![Kubernetes](assets/logos/kubernetes.png)
+![GitLab](assets/logos/gitlab.png)
+![Argo CD](assets/logos/argo.png)
+![Trivy](assets/logos/trivy.png)
+![cosign](assets/logos/cosign.png)
+![OpenBao](assets/logos/openbao.png)
+![Grafana](assets/logos/grafana.png)
+![StackRox](assets/logos/stackrox.png)
+</div>
 </div>
 
 <div class="stats">
@@ -72,21 +86,15 @@ A multi-tenant B2B API needed to satisfy **SOC 2 Type II** expectations. Its pip
 
 ## Architecture
 
-```mermaid
-flowchart TB
-  Dev([Developer]) -->|commit / push| Hooks[Local hooks]
-  Hooks --> GL[(GitLab)]
-  GL -->|feature branch| MR[Merge-request gate]
-  MR -->|reviewed merge| REL[Release pipeline<br/>build · scan · DAST · sign · verify]
-  REL -->|digest committed| GO[(GitOps repo)]
-  GO -->|pulled by| ARGO[ArgoCD]
-  ARGO --> AKS[[AKS production]]
-  AKS -. admission .- SR{{Signature policy}}
-  MR & REL --> DD[(DefectDojo)]
-  AKS --> OBS[Alloy → Loki → Grafana]
-  BAO[(OpenBao)] -. rotating credentials .-> AKS
-  KV[(Key Vault)] -. auto-unseal .-> BAO
-```
+<figure class="diagram" markdown>
+![The platform at a glance.](assets/diagrams/d1-overview.svg)
+<figcaption>The platform at a glance.</figcaption>
+</figure>
+
+<figure class="diagram" markdown>
+![Five layers of control, from the editor to production.](assets/diagrams/security-layers.svg)
+<figcaption>Five layers of control, from the editor to production.</figcaption>
+</figure>
 
 ## Validated, not assumed
 

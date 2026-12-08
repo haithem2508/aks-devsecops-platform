@@ -1,4 +1,18 @@
+<p class="eyebrow">Supply chain & GitOps</p>
+
 # 5. Supply chain & GitOps
+
+<div class="logochips" markdown>
+![kaniko](assets/logos/kaniko.png)
+![trivy](assets/logos/trivy.png)
+![zap](assets/logos/zap.png)
+![cosign](assets/logos/cosign.png)
+![gitlab](assets/logos/gitlab.png)
+![argo](assets/logos/argo.png)
+![helm](assets/logos/helm.png)
+![kubernetes](assets/logos/kubernetes.png)
+</div>
+
 
 ## Why a digest
 
@@ -6,19 +20,10 @@ A tag (`:latest`, `:v1.4`) is a movable label; a **digest** (`sha256:…`) is th
 once and refers to its digest from then on. What was scanned and attacked is therefore *byte for byte* what is signed and
 deployed.
 
-```mermaid
-flowchart LR
-  SRC[Reviewed commit on main] --> B[Build<br/>candidate]
-  B -->|digest D| S[Scan D<br/>+ SBOM + VEX]
-  S --> Z[DAST against D]
-  Z --> P[Promote<br/>tag → D, no rebuild]
-  P --> C[cosign sign D<br/>+ Rekor log]
-  C --> V[Verify D<br/>public key in repo]
-  V --> G[Commit D to GitOps repo]
-  G --> A[ArgoCD syncs]
-  A --> R[Pod runs D]
-  R -. admission checks signature of D .-> ROX{{StackRox}}
-```
+<figure class="diagram" markdown>
+![One digest from build to the running pod.](assets/diagrams/d3-supply-chain.svg)
+<figcaption>One digest from build to the running pod.</figcaption>
+</figure>
 
 ## Signing and verification
 

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>Security controls from the editor to production</title>
+  <defs>
+    <linearGradient id="cost" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ccfbf1"/>
+      <stop offset="0.5" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="340" fill="#ffffff"/>
+
+  <!-- phase bands -->
+  <g font-size="11" font-weight="600" letter-spacing="1.2" fill="#ffffff">
+    <rect x="20" y="24" width="486" height="26" rx="3" fill="#0f766e"/>
+    <text x="263" y="41" text-anchor="middle">DEVELOPER WORKSTATION</text>
+    <rect x="524" y="24" width="150" height="26" rx="3" fill="#1d4ed8"/>
+    <text x="599" y="41" text-anchor="middle">CI · MERGE REQUEST</text>
+    <rect x="692" y="24" width="150" height="26" rx="3" fill="#4338ca"/>
+    <text x="767" y="41" text-anchor="middle">CI · RELEASE (MAIN)</text>
+    <rect x="860" y="24" width="160" height="26" rx="3" fill="#334155"/>
+    <text x="940" y="41" text-anchor="middle">RUNTIME</text>
+  </g>
+
+  <!-- cards -->
+  <g stroke="#cbd5e1" fill="#f8fafc">
+    <rect x="20"  y="66" width="150" height="200" rx="4"/>
+    <rect x="188" y="66" width="150" height="200" rx="4"/>
+    <rect x="356" y="66" width="150" height="200" rx="4"/>
+    <rect x="524" y="66" width="150" height="200" rx="4"/>
+    <rect x="692" y="66" width="150" height="200" rx="4"/>
+    <rect x="860" y="66" width="160" height="200" rx="4"/>
+  </g>
+  <g>
+    <rect x="20"  y="66" width="150" height="4" fill="#0f766e"/>
+    <rect x="188" y="66" width="150" height="4" fill="#0f766e"/>
+    <rect x="356" y="66" width="150" height="4" fill="#0f766e"/>
+    <rect x="524" y="66" width="150" height="4" fill="#1d4ed8"/>
+    <rect x="692" y="66" width="150" height="4" fill="#4338ca"/>
+    <rect x="860" y="66" width="160" height="4" fill="#334155"/>
+  </g>
+
+  <!-- step numbers and titles -->
+  <g font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="1">
+    <text x="34"  y="92">01</text>
+    <text x="202" y="92">02</text>
+    <text x="370" y="92">03</text>
+    <text x="538" y="92">04</text>
+    <text x="706" y="92">05</text>
+    <text x="874" y="92">06</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#0f172a">
+    <text x="34"  y="112">Editor</text>
+    <text x="202" y="112">git commit</text>
+    <text x="370" y="112">git push</text>
+    <text x="538" y="112">MR gate</text>
+    <text x="706" y="112">Release</text>
+    <text x="874" y="112">Production</text>
+  </g>
+  <g stroke="#e2e8f0">
+    <line x1="34"  x2="156" y1="124" y2="124"/>
+    <line x1="202" x2="324" y1="124" y2="124"/>
+    <line x1="370" x2="492" y1="124" y2="124"/>
+    <line x1="538" x2="660" y1="124" y2="124"/>
+    <line x1="706" x2="828" y1="124" y2="124"/>
+    <line x1="874" x2="1006" y1="124" y2="124"/>
+  </g>
+
+  <!-- tools -->
+  <g font-size="12" fill="#334155">
+    <text x="34" y="144">Semgrep</text>
+    <text x="34" y="162">SonarLint</text>
+
+    <text x="202" y="144">gitleaks</text>
+    <text x="202" y="162">Semgrep</text>
+    <text x="202" y="180">Bandit</text>
+    <text x="202" y="198">pip-audit</text>
+    <text x="202" y="216">Trivy config</text>
+
+    <text x="370" y="144">gitleaks</text>
+    <text x="370" y="162" fill="#64748b" font-size="11">every unpushed commit</text>
+    <text x="370" y="182">Semgrep</text>
+    <text x="370" y="200" fill="#64748b" font-size="11">whole repository</text>
+
+    <text x="538" y="144">gitleaks</text>
+    <text x="538" y="162">Semgrep, Bandit</text>
+    <text x="538" y="180">Trivy config</text>
+    <text x="538" y="198">Trivy dependencies</text>
+    <text x="538" y="216">pytest (PostgreSQL)</text>
+
+    <text x="706" y="144">Trivy image + VEX</text>
+    <text x="706" y="162">SBOM (CycloneDX)</text>
+    <text x="706" y="180">OWASP ZAP (DAST)</text>
+    <text x="706" y="198">cosign sign, verify</text>
+
+    <text x="874" y="144">ArgoCD (GitOps)</text>
+    <text x="874" y="162">StackRox</text>
+    <text x="874" y="180">Audit trail, Loki</text>
+  </g>
+
+  <!-- outcomes -->
+  <g stroke="#e2e8f0">
+    <line x1="34"  x2="156" y1="232" y2="232"/>
+    <line x1="202" x2="324" y1="232" y2="232"/>
+    <line x1="370" x2="492" y1="232" y2="232"/>
+    <line x1="538" x2="660" y1="232" y2="232"/>
+    <line x1="706" x2="828" y1="232" y2="232"/>
+    <line x1="874" x2="1006" y1="232" y2="232"/>
+  </g>
+  <g font-size="12" font-weight="600">
+    <text x="34"  y="252" fill="#0f766e">Inline feedback</text>
+    <text x="202" y="252" fill="#0f766e">Blocks the commit</text>
+    <text x="370" y="252" fill="#0f766e">Blocks the push</text>
+    <text x="538" y="252" fill="#1d4ed8">Blocks the merge</text>
+    <text x="706" y="252" fill="#4338ca">Blocks the release</text>
+    <text x="874" y="252" fill="#334155">Detects, drift reverted</text>
+  </g>
+
+  <!-- flow arrows between cards -->
+  <g stroke="#64748b" stroke-width="1.5" marker-end="url(#head)">
+    <line x1="171" x2="186" y1="166" y2="166"/>
+    <line x1="339" x2="354" y1="166" y2="166"/>
+    <line x1="507" x2="522" y1="166" y2="166"/>
+    <line x1="675" x2="690" y1="166" y2="166"/>
+    <line x1="843" x2="858" y1="166" y2="166"/>
+  </g>
+
+  <!-- cost of fixing -->
+  <rect x="20" y="288" width="1000" height="6" rx="3" fill="url(#cost)"/>
+  <g font-size="11" fill="#475569">
+    <text x="20" y="314">Cost of a fix: seconds</text>
+    <text x="356" y="314">minutes</text>
+    <text x="599" y="314" text-anchor="middle">a new MR</text>
+    <text x="767" y="314" text-anchor="middle">a blocked release</text>
+    <text x="1020" y="314" text-anchor="end">an incident</text>
+  </g>
+</svg>

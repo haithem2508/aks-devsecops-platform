@@ -1,15 +1,25 @@
+<p class="eyebrow">Observability & reporting</p>
+
 # 7. Observability & reporting
+
+<div class="logochips" markdown>
+![grafana](assets/logos/grafana.png)
+![loki](assets/logos/loki.png)
+![defectdojo](assets/logos/defectdojo.png)
+![azure](assets/logos/azure.png)
+![discord](assets/logos/discord.png)
+![gitlab](assets/logos/gitlab.png)
+![trivy](assets/logos/trivy.png)
+![zap](assets/logos/zap.png)
+</div>
+
 
 ## Logging pipeline
 
-```mermaid
-flowchart LR
-  N1[Node · Alloy DaemonSet] -- mTLS --> GW[Loki gateway]
-  N2[Node · Alloy DaemonSet] -- mTLS --> GW
-  GW --> L[Loki] --> B[(Azure Blob<br/>workload identity)]
-  L --> G[Grafana]
-  GL[GitLab] --> C[SIEM collector] --> L
-```
+<figure class="diagram" markdown>
+![The logging pipeline: mutual TLS from every node to Loki, storage in Azure Blob, dashboards in Grafana.](assets/diagrams/d6-observability.svg)
+<figcaption>The logging pipeline: mutual TLS from every node to Loki, storage in Azure Blob, dashboards in Grafana.</figcaption>
+</figure>
 
 Alloy runs on every node (as a node-critical DaemonSet, so it is scheduled even when a node is full) and ships pod logs and
 Kubernetes events through a mutually authenticated gateway. Loki stores to Azure Blob **without an account key**.
@@ -31,6 +41,11 @@ Dashboards are built from a script, so they are versioned, reviewable and reprod
 Whoever changes GitLab settings changes production. GitLab's free tier exposes no audit-events API, so a purpose-built collector
 snapshots project state and diffs it into events in Loki: protected-branch changes, CI-variable protection changes, new deploy
 keys, force-pushes, pipeline outcomes and merges (including *merges without a green pipeline*), each with a severity.
+
+<figure class="diagram" markdown>
+![Where scan results go.](assets/diagrams/d4-reporting.svg)
+<figcaption>Where scan results go.</figcaption>
+</figure>
 
 ## Reporting and history
 

@@ -1,4 +1,24 @@
+<p class="eyebrow">Pipeline design</p>
+
 # 3. CI/CD pipeline design
+
+<div class="logochips" markdown>
+![gitlab](assets/logos/gitlab.png)
+![precommit](assets/logos/precommit.png)
+![gitleaks](assets/logos/gitleaks.png)
+![semgrep](assets/logos/semgrep.png)
+![bandit](assets/logos/bandit.png)
+![trivy](assets/logos/trivy.png)
+![zap](assets/logos/zap.png)
+![kaniko](assets/logos/kaniko.png)
+![cosign](assets/logos/cosign.png)
+![discord](assets/logos/discord.png)
+</div>
+
+<figure class="diagram" markdown>
+![Before and after: a merge-request gate on branches, a release only from main.](assets/diagrams/pipeline-before-after.svg)
+<figcaption>Before and after: a merge-request gate on branches, a release only from main.</figcaption>
+</figure>
 
 ## Design rule
 

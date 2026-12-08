@@ -1,4 +1,13 @@
+<p class="eyebrow">Publication policy</p>
+
 # 12. Publication policy
+
+<div class="logochips" markdown>
+![azure](assets/logos/azure.png)
+![kubernetes](assets/logos/kubernetes.png)
+![gitlab](assets/logos/gitlab.png)
+</div>
+
 
 This documentation describes *what* was built and *why*. It intentionally omits the material that would let a reader locate,
 impersonate or attack the running system.

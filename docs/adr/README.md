@@ -1,4 +1,15 @@
+<p class="eyebrow">Decision record</p>
+
 # Architecture decision records
+
+<div class="logochips" markdown>
+![argo](../assets/logos/argo.png)
+![cosign](../assets/logos/cosign.png)
+![defectdojo](../assets/logos/defectdojo.png)
+![openbao](../assets/logos/openbao.png)
+![gitleaks](../assets/logos/gitleaks.png)
+</div>
+
 
 | ADR | Decision |
 |---|---|

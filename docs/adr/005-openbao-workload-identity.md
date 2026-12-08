@@ -1,4 +1,14 @@
+<p class="eyebrow">Decision record</p>
+
 # ADR-005: Identity-derived secrets
+
+<div class="logochips" markdown>
+![openbao](../assets/logos/openbao.png)
+![azure](../assets/logos/azure.png)
+![kubernetes](../assets/logos/kubernetes.png)
+![certmanager](../assets/logos/certmanager.png)
+</div>
+
 
 **Status:** Accepted
 

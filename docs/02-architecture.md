@@ -1,23 +1,30 @@
+<p class="eyebrow">Architecture</p>
+
 # 2. Platform architecture
+
+<div class="logochips" markdown>
+![azure](assets/logos/azure.png)
+![kubernetes](assets/logos/kubernetes.png)
+![argo](assets/logos/argo.png)
+![gitlab](assets/logos/gitlab.png)
+![openbao](assets/logos/openbao.png)
+![certmanager](assets/logos/certmanager.png)
+![cloudnativepg](assets/logos/cloudnativepg.png)
+![grafana](assets/logos/grafana.png)
+![loki](assets/logos/loki.png)
+![defectdojo](assets/logos/defectdojo.png)
+![stackrox](assets/logos/stackrox.png)
+![trivy](assets/logos/trivy.png)
+</div>
+
 
 Everything runs in **one AKS cluster**, organised by namespace and by node pool. GitLab is the single source of truth for every
 change; the cluster pulls its desired state from Git.
 
-```mermaid
-flowchart TB
-  SRC["GitLab<br/>app repo · GitOps repo"] --> CI["CI runners + Trivy server<br/>in-cluster job pods"]
-  CI -->|release commit| SRC
-  SRC -->|pulled by| ARGO[ArgoCD]
-  ARGO -->|apply| APP["Inventory API<br/>+ secret-agent sidecar"]
-  APP --- PG[("PostgreSQL<br/>3 instances")]
-  BAO["OpenBao<br/>secrets · PKI"] -->|rotating credentials| APP
-  KV[("Key Vault")] -. unseal .-> BAO
-  CM["cert-manager<br/>root + intermediate CA"] -->|TLS certificate| BAO
-  ROX{{"StackRox<br/>admission control"}} -. verifies signature .-> APP
-  CI --> DD[("DefectDojo")]
-  APP --> LOG["Alloy → Loki → Grafana"]
-  LOG --> BLOB[("Blob Storage")]
-```
+<figure class="diagram" markdown>
+![Platform architecture: components grouped by role, inside and outside the AKS cluster.](assets/diagrams/d2-platform.svg)
+<figcaption>Platform architecture: components grouped by role, inside and outside the AKS cluster.</figcaption>
+</figure>
 
 ## Components and why they exist
 

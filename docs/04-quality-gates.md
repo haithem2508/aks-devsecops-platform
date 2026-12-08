@@ -1,4 +1,20 @@
+<p class="eyebrow">Quality gates</p>
+
 # 4. Quality gates & exemptions
+
+<div class="logochips" markdown>
+![gitleaks](assets/logos/gitleaks.png)
+![semgrep](assets/logos/semgrep.png)
+![bandit](assets/logos/bandit.png)
+![trivy](assets/logos/trivy.png)
+![zap](assets/logos/zap.png)
+![defectdojo](assets/logos/defectdojo.png)
+</div>
+
+<figure class="diagram" markdown>
+![Where each control runs and what it blocks: the later the fix, the higher the cost.](assets/diagrams/security-layers.svg)
+<figcaption>Where each control runs and what it blocks: the later the fix, the higher the cost.</figcaption>
+</figure>
 
 Scanners only scan. **One script decides.** Changing the security policy is therefore a code review of a single file, not a
 configuration scattered across tools.

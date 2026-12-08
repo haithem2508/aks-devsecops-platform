@@ -1,4 +1,19 @@
+<p class="eyebrow">Runtime security</p>
+
 # 8. Runtime security
+
+<div class="logochips" markdown>
+![stackrox](assets/logos/stackrox.png)
+![cosign](assets/logos/cosign.png)
+![kubernetes](assets/logos/kubernetes.png)
+![argo](assets/logos/argo.png)
+![azure](assets/logos/azure.png)
+</div>
+
+<figure class="diagram" markdown>
+![Security controls from the editor to production.](assets/diagrams/security-layers.svg)
+<figcaption>Security controls from the editor to production.</figcaption>
+</figure>
 
 The pipeline guarantees what is *shipped*. The runtime layer guarantees what is *admitted and running*.
 
